@@ -20,13 +20,15 @@ npm run preview    # посмотреть сборку
 service worker `public/sw.js` (кэш после первого открытия, работает офлайн). Кэш версионируется в `sw.js`.
 В dev-режиме SW не регистрируется, в сборке — регистрируется.
 
-Посмотреть локально (нужен HTTP, не `file://`):
+Посмотреть локально (нужен HTTP, не `file://`; dev-сервер на :5199 уже поднят):
 
 ```bash
-npm run build
-npm run preview -- --port 5210
-# затем в браузере http://localhost:5210/ и проверка:
-npm run test:pwa     # манифест, SW, иконки, installable-условия, работа UI
+npm run build                 # dist/
+npm run preview -- --port 5210   # отдельно, если dev уже на 5173/5199
+# браузер: http://localhost:5210/
+PWA_URL=http://localhost:5210 npm run test:pwa
+#   манифест, SW, иконки, installable-условия, работа UI
+# по умолчанию test:pwa смотрит на :5199
 ```
 
 На Android/Chrome: открыть сайт по HTTPS (например, опубликовать `dist/` на
@@ -114,7 +116,8 @@ npm run test        # правила, автоопределение, сверк
                    #  можно указать свой: REF_SCRIPT=/path/to/script.py npm run test)
 npm run test:ui     # UI в браузере: нужен запущенный сервер на :5199
                    # (npm run dev -- --port 5199) и npx playwright install chromium
-npm run test:pwa     # PWA: нужен запущенный сервер на :5199 (dev или preview)
+npm run test:pwa     # PWA: нужен запущенный сервер (по умолчанию :5199,
+                   #   переопределить: PWA_URL=http://localhost:5210 npm run test:pwa)
                    #   и npx playwright install chromium
 ```
 
