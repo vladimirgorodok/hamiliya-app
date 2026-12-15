@@ -38,6 +38,8 @@ GitHub Pages/Netlify) → меню ⋮ → «Установить приложе
 
 > Локально `http://localhost` считается защищённым контекстом, поэтому SW
 > проверяется и на localhost. Установка на телефон требует HTTPS.
+Скрипты тестов (`test/*.mjs`) допускают путь к эталону через `REF_SCRIPT`,
+а URL для PWA-теста — через `PWA_URL`; сами имена в интерфейсе не фигурируют.
 
 Проверка «как на телефоне»: `npm run build && npm run preview -- --port 5210`,
 `PWA_URL=http://localhost:5210 npm run test:pwa` — проверяет манифест, SW,
