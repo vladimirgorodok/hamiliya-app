@@ -1,9 +1,9 @@
-# Хамилия — калькулятор (UI)
+# Цифровой калькулятор (UI)
 
-Отдельное веб-приложение: вводишь данные в текстовую строку — получаешь
-пошаговую арифметику расчётов из навыка `hamiliya` (система Ирины Чикуновой,
-цивилизация Хамилия). Арифметика — порт `scripts/hamiliya_calc.py` из навыка;
-тесты сверяют её с Python-эталоном.
+Отдельное веб-приложение (PWA): вводишь данные в текстовую строку — получаешь
+пошаговую арифметику, которую можно проверить руками. Логика — порт
+Python-скрипта с расчётами (тесты сверяют её с эталоном; путь к эталону —
+`REF_SCRIPT`, по умолчанию `/root/scripts-ref/hamiliya_calc.py` — скопируйте туда скрипт-эталон).
 
 ## Запуск
 
@@ -13,6 +13,29 @@ npm run dev        # http://localhost:5173
 npm run build      # собрать в dist/
 npm run preview    # посмотреть сборку
 ```
+
+## PWA (установка на телефон, офлайн)
+
+Есть PWA: манифест (`public/manifest.webmanifest`), иконки `public/icons/`,
+service worker `public/sw.js` (кэш после первого открытия, работает офлайн). Кэш версионируется в `sw.js`.
+В dev-режиме SW не регистрируется, в сборке — регистрируется.
+
+Посмотреть локально (нужен HTTP, не `file://`):
+
+```bash
+npm run build
+npm run preview -- --port 5210
+# затем в браузере http://localhost:5210/ и проверка:
+npm run test:pwa     # манифест, SW, иконки, installable-условия, работа UI
+```
+
+На Android/Chrome: открыть сайт по HTTPS (например, опубликовать `dist/` на
+GitHub Pages/Netlify) → меню ⋮ → «Установить приложение». На iOS Safari →
+«Поделиться» → «На экран главного». После первого открытия страница работает
+офлайн (кеш SW).
+
+> Локально `http://localhost` считается защищённым контекстом, поэтому SW
+> проверяется и на localhost. Установка на телефон требует HTTPS.
 
 ## Android (APK)
 
@@ -26,7 +49,7 @@ npm run preview    # посмотреть сборку
 
 1. **Capacitor** (надёжнее для APK/AAB): `npm i @capacitor/core @capacitor/cli`
    и `npm i -D @capacitor/android`, затем `npx cap init` (имя/пакет, например
-   `ru.hamiliya.app`), `npx cap add android`, `npx cap sync android`,
+   `calc.example.app`), `npx cap add android`, `npx cap sync android`,
    `npx cap open android` — сборка APK в Android Studio/Gradle. Требуется Android SDK
    (`JAVA_HOME` есть, но SDK/gradle в окружении нет — проверьте `which gradle
    adb`).
@@ -82,9 +105,13 @@ test/
 ## Тесты
 
 ```bash
-npm run test        # правила, автоопределение, сверка с Python-эталоном
+npm run test        # правила, автоопределение, сверка с эталоном
+                   # (эталон — по умолчанию /root/scripts-ref/hamiliya_calc.py;
+                   #  можно указать свой: REF_SCRIPT=/path/to/script.py npm run test)
 npm run test:ui     # UI в браузере: нужен запущенный сервер на :5199
                    # (npm run dev -- --port 5199) и npx playwright install chromium
+npm run test:pwa     # PWA: нужен запущенный сервер на :5199 (dev или preview)
+                   #   и npx playwright install chromium
 ```
 
 ## Ограничения и источники

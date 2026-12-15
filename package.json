@@ -10,7 +10,8 @@
     "test": "node test/rules.test.mjs && node test/commands.test.mjs && node test/compare.mjs",
     "preview": "vite preview",
     "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"test/**/*.mjs\" index.html",
-    "test:ui": "node test/ui.test.mjs"
+    "test:ui": "node test/ui.test.mjs",
+    "test:pwa": "node test/pwa.test.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

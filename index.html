@@ -3,17 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#0f0d16" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
-      name="description"
-      content="Хамилия: расчёты кодов, мантр и цифр по урокам Академии Ирины Чикуновой"
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
     />
-    <title>Хамилия · калькулятор</title>
+    <meta
+      name="description"
+      content="Цифровой калькулятор: слова и фразы в цифру, ИОФ, дата рождения, номера, коды и мантры"
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Цифровой калькулятор</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Регистрируем service worker (PWA/офлайн). В dev-режиме — не регистрируем,
+      // чтобы кэш не мешал Hot Module Replacement; настроено в build.
+      if (
+        "serviceWorker" in navigator &&
+        "register" in navigator.serviceWorker
+      ) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {
+            /* без SW приложение работает как обычная страница */
+          });
+        });
+      }
+    </script>
   </body>
 </html>

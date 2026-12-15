@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 
-const PY = "/root/apps/hamiliya-skill/scripts/hamiliya_calc.py";
+const PY = process.env.REF_SCRIPT || "/root/scripts-ref/hamiliya_calc.py";
 const URL = "http://localhost:5199/";
 
 const cases = [

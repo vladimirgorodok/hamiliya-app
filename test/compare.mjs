@@ -1,8 +1,8 @@
-// Сравнение с эталоном: python3 scripts/hamiliya_calc.py ... (каждый кейс — пара)
+// Сверка с эталоном: python3 <скрипт>.py ... (каждый кейс — пара)
 const { calculate } = await import("../src/calc.js");
 import { execFileSync } from "node:child_process";
 
-const PY = "/root/apps/hamiliya-skill/scripts/hamiliya_calc.py";
+const PY = process.env.REF_SCRIPT || "/root/scripts-ref/hamiliya_calc.py";
 const cases = [
   ["word", ["кундалини"]],
   ["word", ["Лёгкость и свобода"]],
