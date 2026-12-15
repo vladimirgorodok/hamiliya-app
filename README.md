@@ -41,9 +41,9 @@ GitHub Pages/Netlify) → меню ⋮ → «Установить приложе
 Скрипты тестов (`test/*.mjs`) допускают путь к эталону через `REF_SCRIPT`,
 а URL для PWA-теста — через `PWA_URL`; сами имена в интерфейсе не фигурируют.
 
-Локальные серверы, которые могут уже быть подняты (проверено в этом окружении):
-`http://localhost:5199/` (dev) и `http://localhost:5210/` (preview сборки).
-Если занят порт — `--port` другой или `--bypass-lock` у preview.
+Локальные серверы в этом окружении подняты: `http://localhost:5199/` (dev)
+и `http://localhost:5210/` (preview сборки). Если порт занят — выберите другой
+`--port` (у preview есть `--bypass-lock` для конфликта блокировки).
 
 Проверка «как на телефоне»: `npm run build && npm run preview -- --port 5210`,
 `PWA_URL=http://localhost:5210 npm run test:pwa` — проверяет манифест, SW,
