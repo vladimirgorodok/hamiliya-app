@@ -14,6 +14,28 @@ npm run build      # собрать в dist/
 npm run preview    # посмотреть сборку
 ```
 
+## Android (APK)
+
+Прямого сборки APK из Vite-приложения нет: ставить нужно браузерный сайт
+(WebAPK) либо оборачивать в оболочку. Текущий путь — **установить сайт как
+приложение в Chrome на Android** (меню ⋮ → «Установить приложение»); для
+этого нужен HTTPS (или `localhost`) и манифест/иконки — они уже в `index.html`
+и `public/favicon.svg`.
+
+Если нужен именно файл `.apk` (не WebAPK), есть два варианта:
+
+1. **Capacitor** (надёжнее для APK/AAB): `npm i @capacitor/core @capacitor/cli`
+   и `npm i -D @capacitor/android`, затем `npx cap init` (имя/пакет, например
+   `ru.hamiliya.app`), `npx cap add android`, `npx cap sync android`,
+   `npx cap open android` — сборка APK в Android Studio/Gradle. Требуется Android SDK
+   (`JAVA_HOME` есть, но SDK/gradle в окружении нет — проверьте `which gradle
+   adb`).
+2. То же через **PWA-обёртку** (`bw`/TWA) — но это скорее WebAPK, а не классический APK.
+
+Собирать APK здесь не стал: нужен Android SDK/ключ подписи и время на первую
+сборку; скажите, если хотите — добавлю Capacitor-конфиг и инструкцию/скрипт
+(`npm run mobile`) под ваш SDK.
+
 ## Что считается
 
 Одна текстовая строка, тип расчёта выбирается кнопкой-чипом (или подхватывается
@@ -61,8 +83,8 @@ test/
 
 ```bash
 npm run test        # правила, автоопределение, сверка с Python-эталоном
-npm run test:ui     # UI в браузере: нужен запущенный npm run dev
-                   # и npx playwright install chromium (тест ходит на :5199)
+npm run test:ui     # UI в браузере: нужен запущенный сервер на :5199
+                   # (npm run dev -- --port 5199) и npx playwright install chromium
 ```
 
 ## Ограничения и источники

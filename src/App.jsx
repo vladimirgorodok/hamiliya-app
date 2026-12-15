@@ -76,6 +76,7 @@ function App() {
             }
             autoFocus
             autoComplete="off"
+            enterKeyHint="send"
             spellCheck={false}
           />
           <button type="submit" disabled={!text.trim() || !active}>

@@ -291,4 +291,17 @@ footer .muted {
   .input-row button {
     flex: 1 1 100%;
   }
+
+  /* мобильные: кнопки-чипы и примеры аккуратно переносятся, кнопка не мешает скроллу */
+  .chip {
+    padding: 8px 14px; /* крупнее зона касания */
+  }
+
+  .output {
+    font-size: 13px;
+  }
+
+  .examples > div {
+    gap: 10px;
+  }
 }
