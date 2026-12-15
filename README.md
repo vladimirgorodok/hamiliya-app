@@ -37,6 +37,10 @@ GitHub Pages/Netlify) → меню ⋮ → «Установить приложе
 > Локально `http://localhost` считается защищённым контекстом, поэтому SW
 > проверяется и на localhost. Установка на телефон требует HTTPS.
 
+Проверка «как на телефоне»: `npm run build && npm run preview -- --port 5210`,
+`PWA_URL=http://localhost:5210 npm run test:pwa` — проверяет манифест, SW,
+иконки и условия «installable» (Chrome показывает «Установить»).
+
 ## Android (APK)
 
 Прямого сборки APK из Vite-приложения нет: ставить нужно браузерный сайт
